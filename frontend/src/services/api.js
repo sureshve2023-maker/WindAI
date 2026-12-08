@@ -41,7 +41,14 @@ export async function apiFetch(path, options = {}) {
   try {
     data = text ? JSON.parse(text) : null;
   } catch {
-    data = { detail: text };
+    if (response.status === 404) {
+      data = {
+        detail:
+          'Backend API endpoint not found (404). Make sure the FastAPI server is running and VITE_API_URL is configured.',
+      };
+    } else {
+      data = { detail: text };
+    }
   }
 
   if (!response.ok) {
